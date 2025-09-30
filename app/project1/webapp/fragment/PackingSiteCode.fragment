@@ -1,0 +1,17 @@
+<core:FragmentDefinition xmlns="sap.m" xmlns:core="sap.ui.core">
+  <SelectDialog
+      title="Select Packing Site"
+      items="{JSONModel>/sites}"
+      multiSelect="true"
+      rememberSelections="false"
+      search="onPackingSiteSearch"
+      confirm="onPackingSiteSelect"
+      cancel="onPackingSiteCancel">
+
+    <StandardListItem
+        title="{JSONModel>packingSiteId}"
+        description="{JSONModel>packingSiteName}"
+        iconDensityAware="false"
+        iconInset="false"/>
+  </SelectDialog>
+</core:FragmentDefinition>

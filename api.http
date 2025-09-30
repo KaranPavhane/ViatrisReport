@@ -69,6 +69,8 @@ Content-Type: application/json
     "pkgSiteName" : "Turkey south"
 }
 
+###Requests
+GET http://localhost:4004/odata/v4/document/T_PackagingSite
 
 ###Requests
 POST http://localhost:4004/odata/v4/document/T_PackagingSite
@@ -120,7 +122,7 @@ GET http://localhost:4004/odata/v4/document/T_PackagingSite?$expand=Users
 
 ###Request
 GET http://localhost:4004/odata/v4/document/AuditTrial?$filter=createdBy in ('Tushar','Kunal') and createdDate ge '2025-09-11' and createdDate le '2025-09-19'
-
+///odata/v4/document/AuditTrial?$filter=createdBy in ('admin') and createdDate ge '2025-09-01' and createdDate le '2025-09-30'
 
 ###Requests
 POST http://localhost:4004/odata/v4/document/GetTrackwiseReport

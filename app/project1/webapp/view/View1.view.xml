@@ -1,6 +1,7 @@
 <mvc:View
     controllerName="project1.controller.View1"
     xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m"
     xmlns:m="sap.m"
     xmlns:core="sap.ui.core"
     xmlns:l="sap.ui.layout"
@@ -12,75 +13,6 @@
         showHeader="false"
     >
         <m:content>
-<!-- Filter Bar -->
-            <m:HBox
-                id="filterBar"
-                class="sapUiSmallMarginTop customFilterBarBg"
-                alignItems="Center"
-                justifyContent="SpaceBetween"
-            >
-                <l:VerticalLayout
-                    class="sapUiContentPadding"
-                    width="100%"
-                >
-                    <m:MultiInput
-                        id="productInput"
-                        placeholder="Enter Packaging Site Code"
-                        showSuggestion="false"
-                        suggestionItems="{/ProductCollection}"
-                        showClearIcon="true"
-                        valueHelpRequest=".onProductInputClick"
-                        width="280px"
-                    >
-                        <m:suggestionItems>
-                            <core:Item text="{Name}" />
-                        </m:suggestionItems>
-                    </m:MultiInput>
-                </l:VerticalLayout>
-
-                <m:HBox alignItems="Center">
-                    <m:Label
-                        text="From Date:"
-                        class="sapUiSmallMarginEnd"
-                    />
-                    <m:DatePicker
-                        id="fromDate"
-                        width="130px"
-                        placeholder="dd/mm/yyyy"
-                        displayFormat="dd/MM/yyyy"
-                        valueFormat="yyyy-MM-dd"
-                        change=".onFromDateChange"
-                    />
-
-                    <m:Label
-                        text="To Date:"
-                        class="sapUiSmallMarginBegin sapUiSmallMarginEnd"
-                    />
-                    <m:DatePicker
-                        id="toDate"
-                        width="130px"
-                        placeholder="dd/mm/yyyy"
-                        displayFormat="dd/MM/yyyy"
-                        valueFormat="yyyy-MM-dd"
-                        change=".onToDateChange"
-                    />
-
-                    <m:Button
-                        text="Go"
-                        press=".onFilterGo"
-                        type="Emphasized"
-                        class="sapUiSmallMarginBegin"
-                    />
-                    <m:Button
-                        text="Reset"
-                        press=".onFilterReset"
-                        type="Reject"
-                        class="sapUiSmallMarginBegin sapUiSmallMarginEnd"
-                    />
-                </m:HBox>
-            </m:HBox>
-
-<!-- Icons Tab Bar -->
             <m:IconTabBar
                 id="cardsRow"
                 select=".onIconTabSelect"
@@ -122,13 +54,182 @@
                     />
                 </m:items>
             </m:IconTabBar>
+            <!-- 🔹 Filter Bar (Single Row) -->
+            <m:HBox
+                id="filterBar"
+                class="sapUiSmallMarginTop sapUiMediumMarginEnd customFilterBarBg"
+                alignItems="Center"
+                justifyContent="End"
+                width="100%"
+            >
+                <!-- Packaging Site -->
+                <m:MultiInput
+                    id="packagingsiteInput"
+                    placeholder="Select Packaging Site(s)"
+                    valueHelpRequest="onProductInputClick"
+                    showValueHelp="true"
+                    width="250px"
+                    tokenUpdate="onPackingSiteTokensUpdate"
+                    class="sapUiSmallMarginEnd"
+                />
 
-<!-- Summary Filters Logic -->
+                <!-- From Date -->
+                <m:Label
+                    text="From Date:"
+                    class="sapUiSmallMarginEnd"
+                />
+                <m:DatePicker
+                    id="fromDate"
+                    width="150px"
+                    placeholder="dd/mm/yyyy"
+                    displayFormat="dd/MM/yyyy"
+                    valueFormat="yyyy-MM-dd"
+                    change=".onFromDateChange"
+                    class="sapUiSmallMarginEnd"
+                />
+
+                <!-- To Date -->
+                <m:Label
+                    text="To Date:"
+                    class="sapUiSmallMarginEnd"
+                />
+                <m:DatePicker
+                    id="toDate"
+                    width="150px"
+                    placeholder="dd/mm/yyyy"
+                    displayFormat="dd/MM/yyyy"
+                    valueFormat="yyyy-MM-dd"
+                    change=".onToDateChange"
+                    class="sapUiSmallMarginEnd"
+                />
+
+                <!-- Packaging Site -->
+                <m:HBox
+                    id="packagingSiteBox"
+                    alignItems="Center"
+                    class="sapUiSmallMarginEnd"
+                    visible="false"
+                >
+                    <m:Label
+                        text="Packaging Site:"
+                        class="sapUiSmallMarginEnd"
+                    />
+                    <m:Input
+                        id="packagingsite"
+                        placeholder="Enter Packaging Site"
+                        width="150px"
+                        liveChange=".onPackagingSiteChange"
+                    />
+                </m:HBox>
+
+                <!-- User Type -->
+                <m:HBox
+                    id="userTypeBox"
+                    alignItems="Center"
+                    class="sapUiSmallMarginEnd"
+                    visible="true"
+                >
+                    <m:Label
+                        text="User Type:"
+                        class="sapUiSmallMarginEnd"
+                    />
+                    <m:Select
+                        id="userTypeSelect"
+                        selectedKey="CMO"
+                        width="170px"
+                        class="sapUiSmallMarginEnd"
+                    >
+                        <core:Item
+                            key="CMO"
+                            text="CMO"
+                        />
+                        <core:Item
+                            key="SuperUser"
+                            text="Super User"
+                        />
+                    </m:Select>
+                </m:HBox>
+
+                <!-- Changed By -->
+                <m:HBox
+                    id="changedByInput"
+                    alignItems="Center"
+                    class="sapUiSmallMarginEnd"
+                    visible="false"
+                >
+                    <m:Label
+                        text="Changed By:"
+                        class="sapUiSmallMarginEnd"
+                    />
+                    <m:Input
+                        id="changedByBox"
+                        placeholder="Enter User name"
+                        width="150px"
+                        liveChange=".onChangedByChange"
+                    />
+                </m:HBox>
+
+                <!-- Created By -->
+                <m:HBox
+                    id="createdByInput"
+                    alignItems="Center"
+                    class="sapUiSmallMarginEnd"
+                    visible="false"
+                >
+                    <m:Label
+                        text="Created By:"
+                        class="sapUiSmallMarginEnd"
+                    />
+                    <m:Input
+                        id="createdByBox"
+                        placeholder="Enter User name"
+                        width="150px"
+                        liveChange=".onCreatedByChange"
+                    />
+                </m:HBox>
+
+                <!-- Audit Trail Type Dropdown -->
+                <m:Select
+                    id="auditToggleSelect"
+                    selectedKey="batch"
+                    width="200px"
+                    class="sapUiSmallMarginEnd"
+                    change=".onAuditToggleChange"
+                    visible="false"
+                >
+                    <core:Item
+                        key="batch"
+                        text="Batch Data Audit Trail"
+                    />
+                    <core:Item
+                        key="packaging"
+                        text="Packaging Site Maintenance Audit Trail"
+                    />
+                </m:Select>
+
+                <!-- Buttons -->
+                <m:Button
+                    text="Go"
+                    press=".onPressGo"
+                    type="Emphasized"
+                    class="sapUiSmallMarginEnd"
+                    width="100px"
+                />
+                <m:Button
+                    text="Reset"
+                    press=".onFilterReset"
+                    type="Reject"
+                    width="100px"
+                    class="sapUiSmallMarginEnd"
+                />
+            </m:HBox>
+
             <m:VBox
                 id="summaryFilterBar"
                 class="sapUiTinyMarginTop sapUiTinyMarginBottom sapUiContentPadding sapUiMediumMarginBegin icons"
                 visible="false"
             >
+                <!-- 🔹 Default filters row + Buttons -->
                 <m:HBox
                     alignItems="Center"
                     justifyContent="SpaceBetween"
@@ -179,7 +280,7 @@
                         />
                     </m:HBox>
 
-                    <!-- Summary Buttons -->
+                    <!-- 🔹 Buttons fixed on right -->
                     <m:HBox
                         alignItems="Center"
                         justifyContent="End"
@@ -198,11 +299,11 @@
                         />
                     </m:HBox>
                 </m:HBox>
-                <!-- Summary Dynamic filters rows -->
+
+                <!-- 🔹 Dynamic filters rows (added by controller) -->
                 <m:VBox id="filterRows" />
             </m:VBox>
 
-<!-- Track Filters Logic -->
             <m:VBox
                 id="trackFilterBar"
                 class="sapUiTinyMarginTop sapUiTinyMarginBottom sapUiContentPadding sapUiMediumMarginBegin icons"
@@ -213,6 +314,7 @@
                     justifyContent="SpaceBetween"
                     class="sapUiTinyMarginBottom"
                 >
+                    <!-- 🔹 Default Filters (3 only) -->
                     <m:HBox
                         alignItems="Center"
                         justifyContent="Start"
@@ -248,7 +350,7 @@
                         />
                     </m:HBox>
 
-                    <!-- Track Buttons -->
+                    <!-- 🔹 Buttons -->
                     <m:HBox
                         alignItems="Center"
                         justifyContent="End"
@@ -268,12 +370,10 @@
                     </m:HBox>
                 </m:HBox>
 
-                <!-- Track Dynamic filters rows -->
+                <!-- 🔹 Dynamic filters rows -->
                 <m:VBox id="trackFilterRows" />
             </m:VBox>
 
-
-<!-- Audit Filter Logic -->
             <m:VBox
                 id="auditFilterBar"
                 class="sapUiTinyMarginTop sapUiTinyMarginBottom sapUiContentPadding sapUiMediumMarginBegin"
@@ -300,16 +400,6 @@
                         />
 
                         <m:Label
-                            text="Componant Code:"
-                            class="sapUiTinyMarginBegin sapUiTinyMarginEnd"
-                        />
-                        <m:Input
-                            id="auditCompCode"
-                            width="150px"
-                            liveChange=".onAuditFilter"
-                        />
-
-                        <m:Label
                             text="Created By:"
                             class="sapUiTinyMarginBegin sapUiTinyMarginEnd"
                         />
@@ -328,9 +418,19 @@
                             width="150px"
                             liveChange=".onAuditFilter"
                         />
+
+                        <m:Label
+                            text="Component Code:"
+                            class="sapUiTinyMarginBegin sapUiTinyMarginEnd"
+                        />
+                        <m:Input
+                            id="auditCompCode"
+                            width="150px"
+                            liveChange=".onAuditFilter"
+                        />
                     </m:HBox>
 
-                    <!-- Audit Buttons -->
+                    <!-- Buttons -->
                     <m:HBox
                         alignItems="Center"
                         justifyContent="End"
@@ -350,87 +450,109 @@
                     </m:HBox>
                 </m:HBox>
 
-                <!-- Audit Dynamic filters rows -->
+                <!-- Dynamic filters rows -->
                 <m:VBox id="auditFilterRows" />
             </m:VBox>
 
-<!-- Activity Filters Logic -->
-            <m:HBox
+            <!-- 🔹 Activity Filters -->
+            <m:VBox
                 id="activityFilterBar"
                 class="sapUiTinyMarginTop sapUiTinyMarginBottom sapUiContentPadding sapUiMediumMarginBegin icons"
                 visible="false"
-                alignItems="Center"
-                justifyContent="Start"
+                renderType="Bare"
+                width="100%"
             >
-                <m:Label
-                    text="Packaging Site ID:"
-                    class="sapUiTinyMarginEnd"
-                />
-                <m:Input
-                    id="activityPkgSite"
-                    width="120px"
-                    liveChange=".onActivityFilter"
-                />
+                <!-- 🔹 First Row -->
+                <m:HBox
+                    alignItems="Center"
+                    justifyContent="Start"
+                    class="sapUiTinyMarginBottom"
+                >
+                    <m:Label
+                        text="Packaging Site:"
+                        class="sapUiTinyMarginEnd"
+                    />
+                    <m:Input
+                        id="activityPkgSite"
+                        width="150px"
+                        liveChange=".onActivityFilter"
+                    />
 
-                <m:Label
-                    text="User:"
-                    class="sapUiTinyMarginBegin sapUiTinyMarginEnd"
-                />
-                <m:Input
-                    id="activityCreatedBy"
-                    width="120px"
-                    liveChange=".onActivityFilter"
-                />
+                    <m:Label
+                        text="User:"
+                        class="sapUiTinyMarginBegin sapUiTinyMarginEnd"
+                    />
+                    <m:Input
+                        id="activityCreatedBy"
+                        width="150px"
+                        liveChange=".onActivityFilter"
+                    />
 
-                <m:Label
-                    text="Last Activity Date:"
-                    class="sapUiTinyMarginBegin sapUiTinyMarginEnd"
-                />
-                <m:DatePicker
-                    id="activityLastActivityDate"
-                    width="150px"
-                    valueFormat="dd/MM/yyyy"
-                    displayFormat="dd/MM/yyyy"
-                    change=".onActivityFilter"
-                />
+                    <m:Label
+                        text="Days From Today:"
+                        class="sapUiTinyMarginBegin sapUiTinyMarginEnd"
+                    />
+                    <m:Input
+                        id="activityDaysFromToday"
+                        type="Number"
+                        width="150px"
+                        liveChange=".onActivityFilter"
+                    />
 
-                <m:Label
-                    text="Today Date:"
-                    class="sapUiTinyMarginBegin sapUiTinyMarginEnd"
-                />
-                <m:DatePicker
-                    id="activityTodayDate"
-                    width="150px"
-                    valueFormat="dd/MM/yyyy"
-                    displayFormat="dd/MM/yyyy"
-                    change=".onActivityFilter"
-                />
+                    <m:Button
+                        text="Reset"
+                        type="Reject"
+                        class="sapUiTinyMarginBegin"
+                        press=".onActivityFilterReset"
+                    />
+                </m:HBox>
 
-                <m:Label
-                    text="Days From Today:"
-                    class="sapUiTinyMarginBegin sapUiTinyMarginEnd"
-                />
-                <m:Input
-                    id="activityDaysFromToday"
-                    type="Number"
-                    width="80px"
-                    liveChange=".onActivityFilter"
-                />
+                <!-- 🔹 Second Row -->
+                <m:HBox
+                    alignItems="Center"
+                    justifyContent="Start"
+                    class="sapUiTinyMarginBottom"
+                >
+                    <m:Label
+                        text="Last Activity Date Range:"
+                        class="sapUiTinyMarginEnd"
+                    />
+                    <m:DateRangeSelection
+                        id="activityLastActivityDateRange"
+                        width="220px"
+                        displayFormat="dd/MM/yyyy"
+                        valueFormat="dd/MM/yyyy"
+                        change=".onActivityFilter"
+                    />
 
-                <m:Button
-                    text="Reset"
-                    type="Reject"
-                    class="sapUiTinyMarginBegin"
-                    press=".onActivityFilterReset"
-                />
-            </m:HBox>
+                    <m:Label
+                        text="Today Date Range:"
+                        class="sapUiTinyMarginBegin sapUiTinyMarginEnd"
+                    />
+                    <m:DateRangeSelection
+                        id="activityTodayDateRange"
+                        width="220px"
+                        displayFormat="dd/MM/yyyy"
+                        valueFormat="dd/MM/yyyy"
+                        change=".onActivityFilter"
+                    />
+                </m:HBox>
+            </m:VBox>
 
-<!-- Table hidden initially -->
+            <!-- 🔹 Table Container (hidden initially) -->
             <m:VBox
                 id="tableContainer"
                 class="sapUiSmallMarginTop sapUiSmallMarginButtom icons"
             />
 
+            <!-- 🔹 Download Button Row (hidden initially) -->
+            <m:HBox
+                id="downloadRow"
+                justifyContent="End"
+                class="sapUiSmallMarginTop sapUiLargeMarginEnd"
+            >
+                <!-- <m:Button text="Download" press=".onDownloadPress" type="Ghost"/> -->
+            </m:HBox>
         </m:content>
     </m:Page>
 </mvc:View>
