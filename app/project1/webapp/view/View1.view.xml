@@ -56,6 +56,36 @@
             </m:IconTabBar>
 
             <!-- 🔹 Filter Bar (Single Row) -->
+
+             <m:HBox
+                        id="auditToggleBox"
+                        alignItems="Center"
+                        class="sapUiMediumMarginBegin"
+                        visible="true"
+                        justifyContent="Start"
+                    >
+                        <m:SegmentedButton
+                            id="auditToggleSelect"
+                            selectedKey="batch"
+                            
+                            selectionChange=".onAuditToggleChange"
+                        >
+                            <m:items>
+                                <m:SegmentedButtonItem
+                                    text="Batch Data Audit Trail"
+                                    key="batch"
+                                    tooltip="Batch Data Audit Trail"
+                                    width="200px"
+                                />
+                                <m:SegmentedButtonItem
+                                    text="Packaging Site Maintenance Audit Trail"
+                                    key="packaging"
+                                    tooltip="Packaging Site Maintenance Audit Trail"
+                                    width="300px"
+                                />
+                            </m:items>
+                        </m:SegmentedButton>
+                    </m:HBox>
             <m:HBox
                 id="filterBar"
                 class="sapUiSmallMarginTop sapUiMediumMarginBegin  customFilterBarBg sapUiLargeMarginBottom"
@@ -198,32 +228,7 @@
                         />
                     </m:HBox>
 
-                    <m:HBox
-                        id="auditToggleBox"
-                        alignItems="Center"
-                        class="sapUiSmallMarginEnd"
-                        visible="true"
-                    >
-                        <m:SegmentedButton
-                            id="auditToggleSelect"
-                            selectedKey="batch"
-                            width="300px"
-                            selectionChange=".onAuditToggleChange"
-                        >
-                            <m:items>
-                                <m:SegmentedButtonItem
-                                    text="Batch Data Audit Trail"
-                                    key="batch"
-                                    tooltip="Batch Data Audit Trail"
-                                />
-                                <m:SegmentedButtonItem
-                                    text="Packaging Site Maintenance Audit Trail"
-                                    key="packaging"
-                                    tooltip="Packaging Site Maintenance Audit Trail"
-                                />
-                            </m:items>
-                        </m:SegmentedButton>
-                    </m:HBox>
+                   
                 </HBox>
 
                 <m:HBox
@@ -246,6 +251,7 @@
                 </m:HBox>
             </m:HBox>
 
+            
             <m:VBox
                 id="summaryFilterBar"
                 class="sapUiTinyMarginTop sapUiTinyMarginBottom sapUiContentPadding sapUiMediumMarginBegin icons"
