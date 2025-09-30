@@ -59,7 +59,6 @@ sap.ui.define([
             this.byId("cardsRow").setVisible(true);
             this.byId("userTypeBox").setVisible(true);
             this.byId("tableContainer").setVisible(false);
-            this.byId("downloadRow").setVisible(false);
 
             this.byId("changedByInput").setVisible(false);
             this.byId("auditToggleSelect").setVisible(false);
@@ -261,7 +260,7 @@ sap.ui.define([
             var sFilter = aParts.join(" and ");
 
             // Prefer standard OData: $filter (your sample showed "filter=", which is non-standard)
-//          var sUrl = "/odata/v4/cmo/BatchData?$filter=" + encodeURIComponent(sFilter);
+            //          var sUrl = "/odata/v4/cmo/BatchData?$filter=" + encodeURIComponent(sFilter);
             // Optional: add $orderby / $top etc.
             // sUrl += "&$orderby=createdDate desc";
 
@@ -279,7 +278,6 @@ sap.ui.define([
 
             if (sKey === "summary") {
                 var oMultiInput = this.byId("packagingsiteInput");
-
                 // 1. Tokens + typed text
                 var aTokens = oMultiInput.getTokens() || [];
                 var aPkgSites = aTokens.map(function (oToken) {
@@ -289,6 +287,11 @@ sap.ui.define([
                 var sRawValue = oMultiInput.getValue().trim();
                 if (sRawValue) {
                     aPkgSites.push(sRawValue);
+                }
+
+                if (!aPkgSites.length) {
+                    sap.m.MessageToast.show("Please Select Packaging Site");
+                    return;
                 }
 
                 console.log(" Final Packaging Sites:", aPkgSites);
@@ -306,16 +309,20 @@ sap.ui.define([
                 var sFrom = fmtDate(oFrom);
                 var sTo = fmtDate(oTo);
 
-                 console.log("oFrom : "+oFrom+" oTo : "+oTo);
-                console.log("sFrom : "+sFrom+" sTo : "+sTo);
-                
-               
+                console.log("oFrom : " + oFrom + " oTo : " + oTo);
+                console.log("sFrom : " + sFrom + " sTo : " + sTo);
+
+
                 var sPkgSites = aPkgSites.length
                     ? aPkgSites.map(s => `'${s.replace(/'/g, "''")}'`).join(",")
                     : "";
 
                 var sUrl = "";
-                var userType = this.byId("userTypeSelect").getSelectedKey();
+
+                var oSegmentedBtn = this.byId("userTypeSelect");
+                var userType = oSegmentedBtn.getSelectedKey();  // Direct key milega
+                console.log("👉 Selected UserType:", userType);
+
 
                 if (userType === "CMO") {
                     sUrl = `/odata/v4/document/BatchData?$filter=pkgSite in (${sPkgSites}) and createdDate ge '${sFrom}' and createdDate le '${sTo}'`;
@@ -325,7 +332,6 @@ sap.ui.define([
                 const aData = await this._loadSummary(sUrl) || oModel.getProperty("/summary");
                 this.byId("summaryFilterBar").setVisible(true);
                 this.byId("tableContainer").setVisible(true);
-                this.byId("downloadRow").setVisible(true);
 
                 console.log("aData :: ", aData);
 
@@ -335,76 +341,100 @@ sap.ui.define([
             else if (sKey === "track") {
                 this.byId("trackFilterBar").setVisible(true);
                 this.byId("tableContainer").setVisible(true);
-                this.byId("downloadRow").setVisible(true);
 
                 const aData = await this._loadTrackwiseReport(oFrom, oTo);
 
                 this._createTable("track", aData);
             }
             else if (sKey === "audit") {
-                console.log("sKey = ", sKey);
 
-                this.byId("tableContainer").setVisible(true);
-                this.byId("downloadRow").setVisible(true);
+                var oSegment = this.byId("auditToggleSelect");
 
-                if (sKey === "audit") {
-                    this.byId("auditFilterBar").setVisible(true);
+                var auditToggleKey = oSegment.getSelectedKey();
 
-                    let auditToggleData = this.byId("auditToggleSelect").getSelectedKey();
-                    console.log(" Selected Key: ", auditToggleData);
+                var aItems = oSegment.getItems();
+                var auditToggleText = "";
+                aItems.forEach(function (oItem) {
+                    if (oItem.getKey() === auditToggleKey) {
+                        auditToggleText = oItem.getText();
+                    }
+                });
 
-                    let user = this.byId("changedByBox").getValue();
-                    let sFrom = this.byId("fromDate").getValue();
-                    let sTo = this.byId("toDate").getValue();
+                console.log(" Selected Audit Toggle (Key):", auditToggleKey);
+                console.log(" Selected Audit Toggle (Text):", auditToggleText);
 
-                    (async () => {
-                        let url = "";
+                let user = this.byId("changedByBox").getValue().trim();
 
-                        if (auditToggleData === "batch") {
-                            // Batch filter
-                            url =
-                                "/odata/v4/document/AuditTrial?$filter=" +
-                                "createdBy in ('" + user + "') and " +
-                                "createdDate ge '" + sFrom + "' and " +
-                                "createdDate le '" + sTo + "'";
+                if (!user) {
+                    sap.m.MessageToast.show("Please Select UserName");
+                    return;
+                }
 
-                            console.log("Batch URL: ", url);
-                        } else {
-                            url = `/odata/v4/document/AuditTrial?$filter=
+                let sFrom = this.byId("fromDate").getValue();
+                let sTo = this.byId("toDate").getValue();
+
+                (async () => {
+                    let url = "";
+
+                    if (auditToggleText === "Batch Data Audit Trail") {
+                        // Batch filter
+                        url =
+                            "/odata/v4/document/AuditTrial?$filter=" +
+                            "createdBy in ('" + user + "') and " +
+                            "createdDate ge '" + sFrom + "' and " +
+                            "createdDate le '" + sTo + "'";
+
+                        console.log("Batch URL: ", url);
+                    } else {
+                        url = `/odata/v4/document/AuditTrial?$filter=
                                     changedBy in ('${user}') and
                                     createdDate ge '${sFrom}' and
                                     createdDate le '${sTo}'`;
 
-                            url = url.replace(/\s+/g, " ");
-                            console.log("Packaging URL: ", url);
-                        }
-                       
-                        const audit = await this._loadAuditData(url);
+                        url = url.replace(/\s+/g, " ");
+                        console.log("Packaging URL: ", url);
+                    }
 
-                        this._createTable("audit", audit);
-                    })();
-                }
+                    const audit = await this._loadAuditData(url);
+
+                    this.byId("tableContainer").setVisible(true);
+                    this.byId("auditFilterBar").setVisible(true);
+
+                    this._createTable("audit", audit);
+                })();
+
             }
 
             else if (sKey === "activity") {
-                this.byId("activityFilterBar").setVisible(true);
-                this.byId("tableContainer").setVisible(true);
-                this.byId("downloadRow").setVisible(true);
 
-                
-                var aCreatedBy = this.byId("createdByBox").getValue();   
-                var aPkgSite = this.byId("packagingsite").getValue(); 
-                var sFrom = this.byId("fromDate").getValue();    
-                var sTo = this.byId("toDate").getValue();       
+                var aCreatedBy = this.byId("createdByBox").getValue().trim();
+                var aPkgSite = this.byId("packagingsite").getValue().trim();
+                var sFrom = this.byId("fromDate").getValue();
+                var sTo = this.byId("toDate").getValue();
 
                 var aCreatedBys = aCreatedBy ? [aCreatedBy] : [];
                 var aPkgSites = aPkgSite ? [aPkgSite] : [];
 
+                if (!aCreatedBys.length) {
+                    sap.m.MessageToast.show("Please Select UserName");
+                    return;
+                }
+
+                if (!aPkgSites.length) {
+                    sap.m.MessageToast.show("Please Select Packaging Site");
+                    return;
+                }
+
+
                 console.log("Created By : " + aCreatedBy + " PkgSite : " + aPkgSites);
 
-               
+
                 const activity = await this._loadActivityData(aPkgSites, aCreatedBys, sFrom, sTo);
                 console.log("Activity Data :", activity);
+
+                this.byId("activityFilterBar").setVisible(true);
+                this.byId("tableContainer").setVisible(true);
+
                 this._createTable("activity", activity);
             }
 
@@ -687,7 +717,6 @@ sap.ui.define([
 
             //  this.byId("cardsRow").setVisible(false);
             this.byId("tableContainer").setVisible(false);
-            this.byId("downloadRow").setVisible(false);
 
             this.byId("summaryFilterBar").setVisible(false);
             this.byId("trackFilterBar").setVisible(false);
@@ -746,7 +775,6 @@ sap.ui.define([
                 this.byId("userTypeBox").setVisible(true);
 
                 this.byId("tableContainer").setVisible(false);
-                this.byId("downloadRow").setVisible(false);
 
                 this.byId("packagingSiteBox").setVisible(false);
                 this.byId("changedByInput").setVisible(false);
@@ -765,12 +793,11 @@ sap.ui.define([
                 this.byId("packagingsiteInput").setVisible(false);
                 this.byId("userTypeBox").setVisible(false);
                 this.byId("tableContainer").setVisible(false);
-                this.byId("downloadRow").setVisible(false);
                 this.byId("packagingSiteBox").setVisible(false);
                 this.byId("changedByInput").setVisible(false);
                 this.byId("createdByInput").setVisible(false);
                 this.byId("auditToggleSelect").setVisible(false);
-                
+
 
             } else if (sKey === "audit") {
                 this.byId("auditFilterBar").setVisible(false);
@@ -785,7 +812,6 @@ sap.ui.define([
                 this.byId("toDate").setValue("");
 
                 this.byId("tableContainer").setVisible(false);
-                this.byId("downloadRow").setVisible(false);
                 this.byId("packagingSiteBox").setVisible(false);
                 this.byId("createdByInput").setVisible(false);
 
@@ -800,7 +826,6 @@ sap.ui.define([
                 this.byId("toDate").setValue("");
 
                 this.byId("tableContainer").setVisible(false);
-                this.byId("downloadRow").setVisible(false);
                 this.byId("packagingsiteInput").setVisible(false);
                 this.byId("changedByInput").setVisible(false);
                 this.byId("auditToggleSelect").setVisible(false);
@@ -812,25 +837,6 @@ sap.ui.define([
                 this.byId("createdByInput").setVisible(true);
 
             }
-
-            this._createTable(sKey, aData);
-        },
-
-
-        // after click on cards set Visible true
-        onCardPress: function (oEvent) {
-            // ✅ IconTabBar se key directly aata hai
-            var sKey = oEvent.getParameter("key");
-            this._currentKey = sKey;
-
-            // abhi sirf tab select pe table show hoga
-            this.byId("tableContainer").setVisible(true);
-            this.byId("downloadRow").setVisible(true);
-
-            var oModel = this.getView().getModel();
-            var aData = (this._filteredData && this._filteredData[sKey])
-                ? this._filteredData[sKey]
-                : oModel.getData()[sKey];
 
             this._createTable(sKey, aData);
         },
@@ -1061,8 +1067,10 @@ sap.ui.define([
                 return !(that._ignoredColumns && that._ignoredColumns.includes(key));
             });
 
-            var sLogoPath = sap.ui.require.toUrl("project1/img/Viatrislogo.jpeg");
-            var sBgPath = sap.ui.require.toUrl("project1/img/background_img.jpeg");
+            var sLogoPath = sap.ui.require.toUrl("project1/img/VIATRIS_Logo.png");
+            ///home/user/projects/UIApplication/app/project1/webapp/img/VIATRIS_Logo.png
+            var sBgPath = sap.ui.require.toUrl("project1/img/background_img_pdf.jpg");
+            ///home/user/projects/UIApplication/app/project1/webapp/img/background_img_pdf.jpg
 
             // Table build
             var sTable = "<table><thead><tr>";

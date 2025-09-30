@@ -54,174 +54,196 @@
                     />
                 </m:items>
             </m:IconTabBar>
+
             <!-- 🔹 Filter Bar (Single Row) -->
             <m:HBox
                 id="filterBar"
-                class="sapUiSmallMarginTop sapUiMediumMarginEnd customFilterBarBg"
+                class="sapUiSmallMarginTop sapUiMediumMarginBegin  customFilterBarBg sapUiLargeMarginBottom"
                 alignItems="Center"
-                justifyContent="End"
+                justifyContent="SpaceBetween"
                 width="100%"
             >
-                <!-- Packaging Site -->
-                <m:MultiInput
-                    id="packagingsiteInput"
-                    placeholder="Select Packaging Site(s)"
-                    valueHelpRequest="onProductInputClick"
-                    showValueHelp="true"
-                    width="250px"
-                    tokenUpdate="onPackingSiteTokensUpdate"
-                    class="sapUiSmallMarginEnd"
-                />
-
-                <!-- From Date -->
-                <m:Label
-                    text="From Date:"
-                    class="sapUiSmallMarginEnd"
-                />
-                <m:DatePicker
-                    id="fromDate"
-                    width="150px"
-                    placeholder="dd/mm/yyyy"
-                    displayFormat="dd/MM/yyyy"
-                    valueFormat="yyyy-MM-dd"
-                    change=".onFromDateChange"
-                    class="sapUiSmallMarginEnd"
-                />
-
-                <!-- To Date -->
-                <m:Label
-                    text="To Date:"
-                    class="sapUiSmallMarginEnd"
-                />
-                <m:DatePicker
-                    id="toDate"
-                    width="150px"
-                    placeholder="dd/mm/yyyy"
-                    displayFormat="dd/MM/yyyy"
-                    valueFormat="yyyy-MM-dd"
-                    change=".onToDateChange"
-                    class="sapUiSmallMarginEnd"
-                />
-
-                <!-- Packaging Site -->
-                <m:HBox
-                    id="packagingSiteBox"
-                    alignItems="Center"
-                    class="sapUiSmallMarginEnd"
-                    visible="false"
-                >
-                    <m:Label
-                        text="Packaging Site:"
+                <HBox>
+                    <!-- Packaging Site -->
+                    <m:MultiInput
+                        id="packagingsiteInput"
+                        placeholder="Select Packaging Site(s)"
+                        valueHelpRequest="onProductInputClick"
+                        showValueHelp="true"
+                        width="350px"
+                        tokenUpdate="onPackingSiteTokensUpdate"
                         class="sapUiSmallMarginEnd"
                     />
-                    <m:Input
-                        id="packagingsite"
-                        placeholder="Enter Packaging Site"
-                        width="150px"
-                        liveChange=".onPackagingSiteChange"
-                    />
-                </m:HBox>
 
-                <!-- User Type -->
-                <m:HBox
-                    id="userTypeBox"
-                    alignItems="Center"
-                    class="sapUiSmallMarginEnd"
-                    visible="true"
-                >
-                    <m:Label
-                        text="User Type:"
-                        class="sapUiSmallMarginEnd"
-                    />
-                    <m:Select
-                        id="userTypeSelect"
-                        selectedKey="CMO"
-                        width="170px"
+                    <m:HBox
+                        id="fromDateInput"
+                        alignItems="Center"
                         class="sapUiSmallMarginEnd"
                     >
-                        <core:Item
-                            key="CMO"
-                            text="CMO"
+                        <!-- From Date -->
+                        <m:Label
+                            text="From Date:"
+                            class="sapUiSmallMarginEnd"
                         />
-                        <core:Item
-                            key="SuperUser"
-                            text="Super User"
+                        <m:DatePicker
+                            id="fromDate"
+                            width="150px"
+                            placeholder="dd/mm/yyyy"
+                            displayFormat="dd/MM/yyyy"
+                            valueFormat="yyyy-MM-dd"
+                            change=".onFromDateChange"
+                            class="sapUiSmallMarginEnd"
                         />
-                    </m:Select>
-                </m:HBox>
+                    </m:HBox>
 
-                <!-- Changed By -->
+                    <!-- To Date -->
+                    <m:HBox
+                        id="toDateinput"
+                        alignItems="Center"
+                        class="sapUiSmallMarginEnd"
+                    >
+                        <m:Label
+                            text="To Date:"
+                            class="sapUiSmallMarginEnd"
+                        />
+                        <m:DatePicker
+                            id="toDate"
+                            width="150px"
+                            placeholder="dd/mm/yyyy"
+                            displayFormat="dd/MM/yyyy"
+                            valueFormat="yyyy-MM-dd"
+                            change=".onToDateChange"
+                            class="sapUiSmallMarginEnd"
+                        />
+                    </m:HBox>
+                    <!-- Packaging Site -->
+                    <m:HBox
+                        id="packagingSiteBox"
+                        alignItems="Center"
+                        class="sapUiSmallMarginEnd"
+                        visible="false"
+                    >
+                        <m:Label
+                            text="Packaging Site:"
+                            class="sapUiSmallMarginEnd"
+                        />
+                        <m:Input
+                            id="packagingsite"
+                            placeholder="Enter Packaging Site"
+                            width="150px"
+                            liveChange=".onPackagingSiteChange"
+                        />
+                    </m:HBox>
+
+                    <m:HBox
+                        id="userTypeBox"
+                        alignItems="Center"
+                        class="sapUiSmallMarginEnd"
+                        visible="true"
+                    >
+                        <m:SegmentedButton
+                            id="userTypeSelect"
+                            selectedKey="CMO"
+                            selectionChange=".onUserTypeChange"
+                            width="180px"
+                        >
+                            <m:items>
+                                <m:SegmentedButtonItem
+                                    text="CMO"
+                                    key="CMO"
+                                />
+                                <m:SegmentedButtonItem
+                                    text="Super User"
+                                    key="SuperUser"
+                                />
+                            </m:items>
+                        </m:SegmentedButton>
+                    </m:HBox>
+
+                    <!-- Changed By -->
+                    <m:HBox
+                        id="changedByInput"
+                        alignItems="Center"
+                        class="sapUiSmallMarginEnd"
+                        visible="false"
+                    >
+                        <m:Label
+                            text="Changed By:"
+                            class="sapUiSmallMarginEnd"
+                        />
+                        <m:Input
+                            id="changedByBox"
+                            placeholder="Enter User name"
+                            width="150px"
+                            liveChange=".onChangedByChange"
+                        />
+                    </m:HBox>
+
+                    <!-- Created By -->
+                    <m:HBox
+                        id="createdByInput"
+                        alignItems="Center"
+                        class="sapUiSmallMarginEnd"
+                        visible="false"
+                    >
+                        <m:Label
+                            text="Created By:"
+                            class="sapUiSmallMarginEnd"
+                        />
+                        <m:Input
+                            id="createdByBox"
+                            placeholder="Enter User name"
+                            width="150px"
+                            liveChange=".onCreatedByChange"
+                        />
+                    </m:HBox>
+
+                    <m:HBox
+                        id="auditToggleBox"
+                        alignItems="Center"
+                        class="sapUiSmallMarginEnd"
+                        visible="true"
+                    >
+                        <m:SegmentedButton
+                            id="auditToggleSelect"
+                            selectedKey="batch"
+                            width="300px"
+                            selectionChange=".onAuditToggleChange"
+                        >
+                            <m:items>
+                                <m:SegmentedButtonItem
+                                    text="Batch Data Audit Trail"
+                                    key="batch"
+                                    tooltip="Batch Data Audit Trail"
+                                />
+                                <m:SegmentedButtonItem
+                                    text="Packaging Site Maintenance Audit Trail"
+                                    key="packaging"
+                                    tooltip="Packaging Site Maintenance Audit Trail"
+                                />
+                            </m:items>
+                        </m:SegmentedButton>
+                    </m:HBox>
+                </HBox>
+
                 <m:HBox
-                    id="changedByInput"
-                    alignItems="Center"
-                    class="sapUiSmallMarginEnd"
-                    visible="false"
+                    id="iconbuttons"
+                    class="sapUiMediumMarginEnd"
                 >
-                    <m:Label
-                        text="Changed By:"
+                    <!-- Buttons -->
+                    <m:Button
+                        icon="sap-icon://search"
+                        press=".onPressGo"
+                        type="Emphasized"
                         class="sapUiSmallMarginEnd"
                     />
-                    <m:Input
-                        id="changedByBox"
-                        placeholder="Enter User name"
-                        width="150px"
-                        liveChange=".onChangedByChange"
+                    <m:Button
+                        icon="sap-icon://reset"
+                        press=".onFilterReset"
+                        type="Reject"
+                        class="sapUiMediumMarginEnd"
                     />
                 </m:HBox>
-
-                <!-- Created By -->
-                <m:HBox
-                    id="createdByInput"
-                    alignItems="Center"
-                    class="sapUiSmallMarginEnd"
-                    visible="false"
-                >
-                    <m:Label
-                        text="Created By:"
-                        class="sapUiSmallMarginEnd"
-                    />
-                    <m:Input
-                        id="createdByBox"
-                        placeholder="Enter User name"
-                        width="150px"
-                        liveChange=".onCreatedByChange"
-                    />
-                </m:HBox>
-
-                <!-- Audit Trail Type Dropdown -->
-                <m:Select
-                    id="auditToggleSelect"
-                    selectedKey="batch"
-                    width="200px"
-                    class="sapUiSmallMarginEnd"
-                    change=".onAuditToggleChange"
-                    visible="false"
-                >
-                    <core:Item
-                        key="batch"
-                        text="Batch Data Audit Trail"
-                    />
-                    <core:Item
-                        key="packaging"
-                        text="Packaging Site Maintenance Audit Trail"
-                    />
-                </m:Select>
-
-                <!-- Buttons -->
-                <m:Button
-                    text="Go"
-                    press=".onPressGo"
-                    type="Emphasized"
-                    class="sapUiSmallMarginEnd"
-                    width="100px"
-                />
-                <m:Button
-                    text="Reset"
-                    press=".onFilterReset"
-                    type="Reject"
-                    width="100px"
-                    class="sapUiSmallMarginEnd"
-                />
             </m:HBox>
 
             <m:VBox
@@ -465,57 +487,63 @@
                 <!-- 🔹 First Row -->
                 <m:HBox
                     alignItems="Center"
-                    justifyContent="Start"
-                    class="sapUiTinyMarginBottom"
+                    justifyContent="SpaceBetween"
+                    class="sapUiSmallMarginTop sapUiMediumMarginBegin  sapUiMediumMarginEnd customFilterBarBg sapUiSmallMarginBottom"
                 >
-                    <m:Label
-                        text="Packaging Site:"
-                        class="sapUiTinyMarginEnd"
-                    />
-                    <m:Input
-                        id="activityPkgSite"
-                        width="150px"
-                        liveChange=".onActivityFilter"
-                    />
+                    <HBox>
+                        <m:Label
+                            text="Packaging Site:"
+                            class="sapUiTinyMarginEnd"
+                        />
+                        <m:Input
+                            id="activityPkgSite"
+                            width="150px"
+                            liveChange=".onActivityFilter"
+                            class="sapUiSmallMarginEnd"
+                        />
 
-                    <m:Label
-                        text="User:"
-                        class="sapUiTinyMarginBegin sapUiTinyMarginEnd"
-                    />
-                    <m:Input
-                        id="activityCreatedBy"
-                        width="150px"
-                        liveChange=".onActivityFilter"
-                    />
+                        <m:Label
+                            text="User:"
+                            class="sapUiTinyMarginBegin sapUiTinyMarginEnd"
+                        />
+                        <m:Input
+                            id="activityCreatedBy"
+                            width="150px"
+                            liveChange=".onActivityFilter"
+                            class="sapUiSmallMarginEnd"
+                        />
 
-                    <m:Label
-                        text="Days From Today:"
-                        class="sapUiTinyMarginBegin sapUiTinyMarginEnd"
-                    />
-                    <m:Input
-                        id="activityDaysFromToday"
-                        type="Number"
-                        width="150px"
-                        liveChange=".onActivityFilter"
-                    />
-
-                    <m:Button
-                        text="Reset"
-                        type="Reject"
-                        class="sapUiTinyMarginBegin"
-                        press=".onActivityFilterReset"
-                    />
+                        <m:Label
+                            text="Days From Today:"
+                            class="sapUiTinyMarginBegin sapUiTinyMarginEnd"
+                        />
+                        <m:Input
+                            id="activityDaysFromToday"
+                            type="Number"
+                            width="150px"
+                            liveChange=".onActivityFilter"
+                            class="sapUiSmallMarginEnd"
+                        />
+                    </HBox>
+                    <HBox>
+                        <m:Button
+                            text="Reset"
+                            type="Reject"
+                            class="sapUiTinyMarginBegin sapUiMediumMarginEnd"
+                            press=".onActivityFilterReset"
+                        />
+                    </HBox>
                 </m:HBox>
 
                 <!-- 🔹 Second Row -->
                 <m:HBox
                     alignItems="Center"
                     justifyContent="Start"
-                    class="sapUiTinyMarginBottom"
+                    class="sapUiTinyMarginBottom sapUiMediumMarginBegin"
                 >
                     <m:Label
                         text="Last Activity Date Range:"
-                        class="sapUiTinyMarginEnd"
+                        class="sapUiSmallMarginEnd"
                     />
                     <m:DateRangeSelection
                         id="activityLastActivityDateRange"
@@ -523,11 +551,12 @@
                         displayFormat="dd/MM/yyyy"
                         valueFormat="dd/MM/yyyy"
                         change=".onActivityFilter"
+                        class="sapUiSmallMarginEnd"
                     />
 
                     <m:Label
                         text="Today Date Range:"
-                        class="sapUiTinyMarginBegin sapUiTinyMarginEnd"
+                        class="sapUiTinyMarginBegin sapUiSmallMarginEnd"
                     />
                     <m:DateRangeSelection
                         id="activityTodayDateRange"
@@ -535,6 +564,7 @@
                         displayFormat="dd/MM/yyyy"
                         valueFormat="dd/MM/yyyy"
                         change=".onActivityFilter"
+                        class="sapUiSmallMarginEnd"
                     />
                 </m:HBox>
             </m:VBox>
@@ -544,15 +574,6 @@
                 id="tableContainer"
                 class="sapUiSmallMarginTop sapUiSmallMarginButtom icons"
             />
-
-            <!-- 🔹 Download Button Row (hidden initially) -->
-            <m:HBox
-                id="downloadRow"
-                justifyContent="End"
-                class="sapUiSmallMarginTop sapUiLargeMarginEnd"
-            >
-                <!-- <m:Button text="Download" press=".onDownloadPress" type="Ghost"/> -->
-            </m:HBox>
         </m:content>
     </m:Page>
 </mvc:View>
